@@ -1,0 +1,8 @@
+.family-activity-feature { padding: clamp(.7rem, 4vw, 1.75rem) 0; background:#fff9e8; }
+.family-activity-feature__card { max-width:46rem; margin:0 auto; padding:clamp(.85rem, 4vw, 1.4rem); border:2px solid #003594; border-radius:1rem; background:white; color:#182943; text-align:center; overflow-wrap:anywhere; }
+.family-activity-feature__label { margin:0 0 .35rem; color:#003594; font-size:.8rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.family-activity-feature h2 { margin:0; color:#003594; font-size:clamp(1.4rem, 4vw, 2rem); }
+.family-activity-feature__summary { margin:.45rem 0 .65rem; }
+.family-activity-feature a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; padding:.4rem .9rem; border-radius:.6rem; background:#003594; color:white; font-weight:750; text-decoration:none; }
+.family-activity-feature a:hover { text-decoration:underline; }
+.family-activity-feature a:focus-visible { outline:3px solid #9b4800; outline-offset:3px; }
