@@ -11,12 +11,17 @@
     { id: 'christmas', start: '12-01', end: '12-31' }
   ].map(Object.freeze));
   const formatter = new Intl.DateTimeFormat('en-US', {
-    timeZone: TIME_ZONE, month: '2-digit', day: '2-digit'
+    timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
   });
   function seasonForDate(date = new Date()) {
     const parts = formatter.formatToParts(date);
     const day = parts.find(p => p.type === 'month').value + '-' +
       parts.find(p => p.type === 'day').value;
+    // The 2026 Christmas launch was requested just after Thanksgiving.
+    // Keep the normal December 1 handoff in subsequent years.
+    if (parts.find(p => p.type === 'year').value === '2026' && day >= '11-27' && day <= '11-30') {
+      return 'christmas';
+    }
     return CALENDAR.find(({ start, end }) => start <= end
       ? day >= start && day <= end : day >= start || day <= end)?.id || 'default';
   }

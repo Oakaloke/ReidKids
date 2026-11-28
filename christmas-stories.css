@@ -1,0 +1,82 @@
+.christmas-feature,
+.christmas-reader {
+  --christmas-evergreen: #145444;
+  --christmas-paper: #fffdf4;
+  --christmas-gold: #d4ae56;
+  --christmas-cranberry: #8a2939;
+}
+
+.christmas-feature {
+  width: min(100%, 580px);
+  margin: 1.3rem auto 1.25rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  background: var(--christmas-paper);
+  color: var(--ink);
+  border: 1px solid var(--christmas-gold);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.christmas-feature__label {
+  margin: 0 0 .4rem;
+  font-size: .84rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--christmas-cranberry);
+}
+.christmas-feature h2,
+.christmas-reader h1,
+.christmas-reader h2 {
+  margin: 0;
+  font-family: var(--font-head);
+  color: var(--christmas-evergreen);
+  line-height: 1.15;
+}
+.christmas-feature h2 { font-size: clamp(1.55rem, 5vw, 2rem); }
+.christmas-feature > p:not(.christmas-feature__label) { margin: .6rem 0 .85rem; }
+.christmas-link {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  padding: .6rem 1rem;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 999px;
+  color: white;
+  background: var(--christmas-evergreen);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.christmas-link:hover { background: #0e4034; color: white; text-decoration: underline; }
+.christmas-link:focus-visible { outline: 3px solid var(--christmas-cranberry); outline-offset: 3px; }
+.christmas-reader { background: var(--christmas-paper); padding: clamp(2rem, 7vw, 5rem) 0; }
+.christmas-reader__intro { max-width: 42rem; margin: 0 auto 2rem; text-align: center; }
+.christmas-reader h1 { font-size: clamp(2.15rem, 8vw, 4rem); }
+.christmas-reader__intro p:not(.christmas-feature__label) { margin: .75rem 0 0; }
+.christmas-reader__version { font-size: .93rem; color: var(--muted); }
+.christmas-readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.christmas-reading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: white;
+  border: 1px solid var(--christmas-gold);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.christmas-reading h2 { font-size: clamp(1.35rem, 4vw, 1.55rem); }
+.christmas-reading > p:not(.christmas-feature__label) { margin: .8rem 0; }
+.christmas-reading__prompt { background: #f0f6f1; padding: .65rem .8rem; border-radius: .6rem; }
+.christmas-reading .christmas-link { margin-top: auto; }
+@media (max-width: 480px) {
+  .christmas-stories .site-header .container { flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; }
+  .christmas-stories .site-header .site-nav { justify-content: center; flex-wrap: wrap; }
+}
