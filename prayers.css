@@ -67,3 +67,10 @@ body { background: #e9f5ff; }
 .prayer-back[hidden] { display: none; }
 @media(max-width:480px) { .prayer-entry > summary { padding: 19px 16px; gap: 10px; } .prayer-entry > summary strong { font-size: 1.1rem; } .prayer-reader { padding: 16px 8px; } .prayer-reader .prayer-story { padding: 20px; } .prayer-open-label { padding: 8px 10px; } }
 @media print { .prayer-entry > summary,.prayer-back { display: none; } .prayer-entry { border: 0; box-shadow: none; } .prayer-reader { padding: 0; } }
+
+/* Armor of God: keep the illustration and prayer readable on narrow screens. */
+.armor-paper .read-together { margin-bottom: 10px; }
+.armor-paper .passage-label a { text-decoration: underline; text-underline-offset: 3px; }
+.armor-paper .prayer-words { max-width: 570px; margin: 22px auto 0; text-align: left; font-size: clamp(1.08rem, 2.5vw, 1.42rem); font-weight: 600; line-height: 1.65; }
+.armor-paper .prayer-words strong { font-weight: 800; }
+.armor-illustration { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto 18px; border-radius: 18px; }
