@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practice addition and subtraction at your own pace with guided hints for kindergarten, first grade and second grade.">
+<meta name="theme-color" content="#003594">
+<title>Math Practice | Reid Kids</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="math-practice.css">
+<script src="math-problems.js" defer></script>
+<script src="math-practice.js" defer></script>
+</head>
+<body>
+<header class="mast"><a href="./" class="brand">Reid Kids</a><span>Learning Activities</span><a href="./" class="home">← Home</a></header>
+<main>
+ <section class="intro" aria-labelledby="title">
+  <div><p class="eyebrow">Kindergarten · First Grade · Second Grade</p><h1 id="title">Math Practice</h1><p class="intro-copy">Add, subtract, and try again at your own pace.</p></div>
+  <div class="symbols" aria-hidden="true"><span>+</span><span>−</span><span>=</span></div>
+ </section>
+ <section class="setup" aria-label="Choose your practice">
+  <label>Grade level<select id="grade"><option value="0">Kindergarten</option><option value="1">First Grade</option><option value="2">Second Grade</option></select></label>
+  <label>What to practice<select id="mode"><option value="mix">Mix It Up</option><option value="add">Addition</option><option value="sub">Subtraction</option></select></label>
+  <p id="bank"></p>
+ </section>
+ <details class="lesson"><summary>Show Me How <span aria-hidden="true">→</span></summary><div id="lesson"></div></details>
+ <form id="practice" class="practice" novalidate>
+  <div class="practice-head"><h2>Your Turn</h2><span id="score">0 solved</span></div>
+  <p id="question" role="status"></p>
+  <div id="visual" class="visual" aria-hidden="true"></div>
+  <div class="entry"><label for="answer">Your answer</label><div class="answer-row"><input id="answer" name="answer" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"><button id="check" type="submit">Check Answer</button></div></div>
+  <p id="feedback" class="feedback" role="status"></p>
+  <div class="controls"><button id="help" type="button">Help Me</button><button id="next" type="button">Next Problem <span aria-hidden="true">→</span></button></div>
+  <p id="hint" class="hint" role="status"></p>
+ </form>
+ <noscript><p>Turn on JavaScript to generate practice problems. Try this one now: 22 − 8. Take away 2 to reach 20, then take away 6 to reach 14.</p></noscript>
+ <p class="foot">Pick the level that feels right today. No timer, just practice.</p>
+</main>
+</body>
+</html>
