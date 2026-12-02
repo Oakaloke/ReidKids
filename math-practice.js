@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const el=id=>document.getElementById(id), api=window.ReidMath;
-const grade=el("grade"), mode=el("mode"), bank=el("bank"), question=el("question"), answer=el("answer"), feedback=el("feedback"), help=el("help"), hint=el("hint"), visual=el("visual"), next=el("next"), check=el("check"), score=el("score"), lesson=el("lesson");
+const grade=el("grade"), mode=el("mode"), bank=el("bank"), question=el("question"), answer=el("answer"), equation=el("equation"), shownAnswer=el("shown-answer"), feedback=el("feedback"), help=el("help"), hint=el("hint"), visual=el("visual"), next=el("next"), check=el("check"), score=el("score"), lesson=el("lesson");
 const examples=[
  [{a:3,b:2,sign:"+",n:5},{a:5,b:2,sign:"−",n:3}],
  [{a:8,b:5,sign:"+",n:13},{a:13,b:5,sign:"−",n:8}],
@@ -65,11 +65,16 @@ function refill(){
   if(current&&deck.length>1&&deck[0].a===current.a&&deck[0].b===current.b&&deck[0].sign===current.sign) [deck[0],deck[1]]=[deck[1],deck[0]];
   bank.textContent=all.length.toLocaleString()+" problems in this set. No repeats until you’ve seen them all.";
 }
+function showEquation(value="?",state=""){
+  equation.textContent=current.a+" "+current.sign+" "+current.b+" =";
+  shownAnswer.textContent=value;
+  shownAnswer.className=state;
+  question.setAttribute("aria-label",current.a+(current.sign==="+"?" plus ":" minus ")+current.b+(value==="?"?" equals what?":"; you answered "+value+"."));
+}
 function newQuestion(focus=false){
   if(cursor>=deck.length)refill();
   current=deck[cursor++];hintIndex=0;done=false;
-  question.textContent=current.a+" "+current.sign+" "+current.b+" = ?";
-  question.setAttribute("aria-label",current.a+(current.sign==="+"?" plus ":" minus ")+current.b+" equals what?");
+  showEquation();
   answer.value="";answer.readOnly=false;check.disabled=false;
   feedback.textContent="";feedback.className="feedback";
   hint.textContent="";help.disabled=false;help.textContent="Help Me";visual.replaceChildren();
@@ -88,11 +93,11 @@ help.addEventListener("click",()=>{
 el("practice").addEventListener("submit",event=>{
  event.preventDefault();if(done){newQuestion(true);return;}
  const value=answer.value.trim();
- if(!/^\d{1,3}$/.test(value)){feedback.textContent="Type a whole number first.";answer.focus();return;}
+ if(!/^\d{1,3}$/.test(value)){showEquation();feedback.className="feedback retry";feedback.textContent="Enter a number first.";answer.focus();return;}
  if(Number(value)!==current.n){
-   feedback.textContent="Try again, or tap Help Me for a hint.";feedback.className="feedback retry";answer.focus();answer.select();return;
+   showEquation(value,"retry");feedback.textContent="Not quite. Try again!";feedback.className="feedback retry";answer.focus();answer.select();return;
  }
- done=true;solved++;score.textContent=solved+" solved";feedback.textContent="You got it! "+current.a+" "+current.sign+" "+current.b+" = "+current.n+".";
+ showEquation(value,"correct");done=true;solved++;score.textContent=solved+" solved";feedback.textContent="You got it!";
  feedback.className="feedback correct";answer.readOnly=true;check.disabled=true;help.disabled=true;next.focus();
 });
 reset();

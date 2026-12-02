@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#003594">
 <title>Math Practice | Reid Kids</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="math-practice.css">
+<link rel="stylesheet" href="math-practice.css?v=2">
 <script src="math-problems.js" defer></script>
-<script src="math-practice.js" defer></script>
+<script src="math-practice.js?v=2" defer></script>
 </head>
 <body>
 <header class="mast"><a href="./" class="brand">Reid Kids</a><span>Learning Activities</span><a href="./" class="home">← Home</a></header>
@@ -26,10 +26,10 @@
  <details class="lesson"><summary>Show Me How <span aria-hidden="true">→</span></summary><div id="lesson"></div></details>
  <form id="practice" class="practice" novalidate>
   <div class="practice-head"><h2>Your Turn</h2><span id="score">0 solved</span></div>
-  <p id="question" role="status"></p>
+  <p id="question" role="status"><span id="equation"></span><span id="shown-answer">?</span></p>
+  <p id="feedback" class="feedback" role="status"></p>
   <div id="visual" class="visual" aria-hidden="true"></div>
   <div class="entry"><label for="answer">Your answer</label><div class="answer-row"><input id="answer" name="answer" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"><button id="check" type="submit">Check Answer</button></div></div>
-  <p id="feedback" class="feedback" role="status"></p>
   <div class="controls"><button id="help" type="button">Help Me</button><button id="next" type="button">Next Problem <span aria-hidden="true">→</span></button></div>
   <p id="hint" class="hint" role="status"></p>
  </form>
