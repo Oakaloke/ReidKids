@@ -1,0 +1,61 @@
+/* Reid Kids media cards: scoped so existing seasonal features stay unchanged. */
+.rk-media {
+  --media-ink: #192e43;
+  --media-muted: #465970;
+  --media-link: #173b63;
+  color: var(--media-ink);
+}
+.rk-media-page { background: #fafcff; }
+.rk-media-heading { padding: clamp(2.1rem, 6vw, 4.5rem) 0 1.5rem; }
+.rk-media-heading h1 { margin: 0 0 .35em; }
+.rk-media-heading p { margin: .25rem 0 0; }
+.rk-media-stack { display: grid; gap: 1.3rem; padding-bottom: 3rem; }
+.rk-media-card {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 9fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid #c7d6e0;
+  border-radius: 22px;
+  text-align: left;
+  background: linear-gradient(130deg, #edf6ff, #fffdf6);
+}
+.rk-media-home { max-width: 52rem; margin: 1.25rem auto 0; }
+.rk-media-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13px;
+  background: #142a43;
+  box-shadow: 0 7px 18px #173b6326;
+}
+.rk-media-card h2, .rk-media-card h3 { margin: .2rem 0 .55rem; line-height: 1.17; }
+.rk-media-card p { margin: 0 0 .7rem; }
+.rk-media-label {
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--media-link);
+}
+.rk-media-rating { color: var(--media-muted); font-size: .93rem; }
+.rk-media-links { display: flex; flex-wrap: wrap; gap: .45rem .9rem; align-items: center; }
+.rk-media-links a { color: var(--media-link); font-weight: 800; text-underline-offset: .2em; text-decoration: underline; }
+.rk-media-links a:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  color: #fff;
+  background: #173b63;
+  border-radius: .65rem;
+  text-decoration: none;
+}
+.rk-media-links a:hover { text-decoration: underline; }
+.rk-media-links a:focus-visible { outline: 3px solid #9a5214; outline-offset: 3px; }
+.rk-media-parents { background: #fffaf0; }
+@media (max-width: 620px) {
+  .rk-media-card { grid-template-columns: 1fr; }
+  .rk-media-card picture { width: 100%; }
+}
