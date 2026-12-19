@@ -22,8 +22,33 @@
   <link rel="stylesheet" href="thanksgiving.css?v=20261101-art-5">
   <link rel="stylesheet" href="navigation.css">
   <script src="navigation.js" defer></script>
+  <link rel="stylesheet" href="/interior.css?v=20261218-2">
+  <style>
+    #hymn .container { max-width: 54rem; }
+    #hymn .section__head { margin-bottom: clamp(1rem, 3vw, 1.7rem); }
+    #hymn .hymn {
+      background: var(--rk-paper); color: var(--rk-ink); border-color: var(--rk-edge);
+      border-radius: var(--rk-radius); box-shadow: var(--rk-shadow);
+      padding: clamp(1rem, 4.5vw, 2.75rem); overflow-wrap: break-word;
+    }
+    #hymn .hymn-empty { color: var(--rk-ink); margin: 0; }
+    #hymn .hymn__lyrics {
+      background: #fff; border-color: var(--rk-edge);
+      padding: clamp(.85rem, 4vw, 1.8rem); margin-top: 1.5rem;
+    }
+    #hymn .lyric-block--chorus { background: var(--rk-wash); border-color: #9870c0; }
+    #hymn .lyric-block__lines { margin-bottom: 0; }
+    #hymn .hymn__deflist { grid-template-columns: minmax(0, auto) minmax(0, 1fr); }
+    #hymn .hymn__back a { min-height: 44px; background: #fff; color: var(--rk-royal); }
+    #hymn .hymn__back a:hover { background: var(--rk-wash); }
+    #hymn .hymn__back a:focus-visible { outline-color: #ffd166; }
+    @media (max-width: 420px) {
+      #hymn .hymn__callout, #hymn .lyric-block--chorus { padding-inline: .9rem; }
+      #hymn .hymn__deflist { gap: .3rem .65rem; }
+    }
+  </style>
 </head>
-<body>
+<body data-rk-layout="shared" data-rk-theme="read">
   <!-- Header: royal band · centered logo · nav below -->
   <header class="site-header" id="top">
     <div class="container">
@@ -34,7 +59,7 @@
         <a href="studio/" class="nav-studio">🎨 Studio</a>
         <a href="index.html#about">About</a>
         <a href="coloring.html">Coloring Books</a>
-        <a href="worship.html" aria-current="page">Worship</a>
+        <a href="worship.html" aria-current="true">Worship</a>
         <a href="verses.html">Verses</a>
         <a href="index.html#soon">Coming Soon</a>
         <a href="games.html">Games</a>
@@ -45,11 +70,12 @@
   </header>
 
   <main>
+    <nav class="rk-trail" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li><a href="worship.html">Worship</a></li><li aria-hidden="true">›</li><li aria-current="page" id="hymn-current">Song</li></ol></nav>
     <section class="section" id="hymn">
       <div class="container">
         <div class="section__head reveal">
           <span class="eyebrow eyebrow--center">Worship for Little Ones</span>
-          <h2 id="hymn-title">Loading…</h2>
+          <h1 id="hymn-title">Loading…</h1>
           <p class="section__sub" id="hymn-tagline"></p>
         </div>
 
@@ -91,6 +117,7 @@
     (function () {
       "use strict";
       var titleEl = document.getElementById("hymn-title");
+      var currentEl = document.getElementById("hymn-current");
       var taglineEl = document.getElementById("hymn-tagline");
       var body = document.getElementById("hymn-body");
       if (!body) return;
@@ -119,6 +146,7 @@
 
       function notFound(message) {
         titleEl.textContent = "Song not found";
+        currentEl.textContent = "Song not found";
         taglineEl.textContent = "";
         body.appendChild(el("p", "hymn-empty", message || "We couldn't find that song. Please head back to Worship."));
       }
@@ -136,6 +164,7 @@
             if (descTag) descTag.setAttribute("content", song.metaDescription);
           }
           titleEl.textContent = song.title;
+          currentEl.textContent = song.title;
           taglineEl.textContent = song.tagline || "";
 
           /* Metadata block (top) — small / muted */
