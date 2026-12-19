@@ -585,13 +585,353 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .site-nav .nav-studio::after { display: none; }
 .site-nav .nav-studio:hover { background: #ffd100; color: #003594; }
   </style>
-  <link rel="stylesheet" href="thanksgiving.css?v=20261127-christmas-1">
-  <link rel="stylesheet" href="navigation.css">
+  <style data-rk-source="thanksgiving.css">
+/* Illustrated frame extracted from the approved Thanksgiving mockup.
+   Artwork is decorative; content and navigation remain real, accessible HTML. */
+.thanksgiving-season { --frame-gutter: clamp(44px, 18vw, 110px); background: #fffdf6; }
+.thanksgiving-season body { background: var(--royal); padding-inline: var(--frame-gutter); }
+.thanksgiving-frame { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.thanksgiving-frame::before, .thanksgiving-frame::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: var(--frame-gutter); background-color: #fffdf6;
+  background-image: url('assets/thanksgiving-frame-20261101.png');
+  background-repeat: no-repeat; background-size: min(72vw, 60vh) 100%;
+}
+.thanksgiving-frame::before { left: 0; background-position: left center; }
+.thanksgiving-frame::after { right: 0; background-position: right center; }
+.thanksgiving-season .container { padding-inline: 12px; min-width: 0; overflow-wrap: break-word; }
+.thanksgiving-season .site-header { position: relative; background: #fffdf6; border: 0; }
+.thanksgiving-season .site-header .container { flex-direction: column; padding-top: 20px; gap: 12px; }
+.thanksgiving-season .site-nav { justify-content: center; gap: 4px 18px; }
+.thanksgiving-season .site-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.thanksgiving-season .hero { background: #fffdf6; color: #003594; padding: 24px 0 50px; }
+.thanksgiving-season .hero__logo { width: min(100%, 334px); max-width: 100%; margin-bottom: 22px; padding: 16px; box-shadow: 0 15px 35px -22px #62523b; }
+.thanksgiving-season .hero__logo img { width: min(100%, 300px); height: auto; }
+.thanksgiving-season .hero__title { color: #003594; font-size: clamp(28px, 5vw, 48px); }
+.thanksgiving-season .hero__lead { color: #6a6863; font-size: 17px; margin-bottom: 20px; }
+.thanksgiving-season .hero__verse, .thanksgiving-season .hero__verse strong { color: #655b46; }
+.thanksgiving-shortcuts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 22px auto; max-width: 560px; }
+.thanksgiving-shortcuts a { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 86px; padding: 12px 6px; border-radius: 18px; color: #003594; font-weight: 800; text-decoration: none; background: #fff0aa; }
+.thanksgiving-shortcuts a:nth-child(2) { background: #dcefff; }
+.thanksgiving-shortcuts a:nth-child(3) { background: #cdf0d5; }
+.thanksgiving-shortcuts a:nth-child(4) { background: #ffdbdc; }
+.thanksgiving-shortcuts span { font-size: 28px; }
+.thanksgiving-shortcuts a:hover { outline: 2px solid #003594; outline-offset: 2px; }
+@media(max-width:700px) {
+  .thanksgiving-season .site-wordmark { font-size: 27px; }
+  .thanksgiving-season .site-nav { gap: 0 10px; }
+  .thanksgiving-season .site-nav a { font-size: 12px; padding: 6px 0; }
+  .thanksgiving-season .site-nav .nav-studio, .thanksgiving-season .site-nav .nav-cta { padding: 7px 10px; }
+  .thanksgiving-season .hero__logo { width: 210px; padding: 12px; border-radius: 20px; }
+  .thanksgiving-season .hero__lead { font-size: 15px; }
+  .thanksgiving-shortcuts a { font-size: 14px; }
+  .thanksgiving-season .shop { grid-template-columns: 1fr; }
+  .thanksgiving-season .section { padding-block: 40px; }
+  .thanksgiving-season .site-footer { padding-bottom: 100px; }
+}
+@media print { .thanksgiving-season body { padding-inline: 0; } .thanksgiving-frame { display: none; } .thanksgiving-season .container { padding-inline: 24px; } }
+
+/* Art occupies reserved rails only; no text or hit target may enter them. */
+.thanksgiving-season main, .thanksgiving-season header, .thanksgiving-season footer { min-width: 0; max-width: 100%; }
+.thanksgiving-season .container > *, .thanksgiving-season .hero__inner { min-width: 0; max-width: 100%; }
+@media(max-width:400px) { .thanksgiving-season .hero__title { font-size: 25px; } .thanksgiving-season .site-nav { gap: 0 8px; } }
+@media(max-width:700px) {
+ .thanksgiving-season .cbooks, .thanksgiving-season .verse-grid, .thanksgiving-season .gh-grid { grid-template-columns: minmax(0, 1fr); }
+ .thanksgiving-season .cbook, .thanksgiving-season .verse-card, .thanksgiving-season .gh-card { min-width: 0; }
+ .thanksgiving-season .cq-touch { flex-wrap: wrap; }
+}
+
+/* Annual holiday frames. All new rules are scoped away from Thanksgiving.
+   Static artwork respects reduced motion by design. Reserved rails never cover UI. */
+.holiday-season {
+  --holiday-gutter: clamp(20px, 5vw, 76px);
+  --holiday-paper: #fffdf6;
+  --holiday-ink: #17634e;
+  --holiday-art: url('assets/season-christmas.svg');
+  background: var(--holiday-paper);
+}
+.season-new-year { --holiday-paper: #faf7ef; --holiday-ink: #263b78; --holiday-art: url('assets/season-new-year.svg'); }
+.season-st-patricks { --holiday-paper: #f5fbef; --holiday-ink: #24613c; --holiday-art: url('assets/season-st-patricks.svg'); }
+.holiday-season body { padding-inline: var(--holiday-gutter); }
+.holiday-frame { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.holiday-frame::before, .holiday-frame::after {
+  content: ''; position: absolute; inset-block: 0; width: var(--holiday-gutter);
+  background: var(--holiday-art) center top / 100% auto repeat-y var(--holiday-paper);
+  border-inline: 1px solid color-mix(in srgb, var(--holiday-ink) 20%, transparent);
+  box-sizing: border-box;
+}
+.holiday-frame::before { left: 0; }
+.holiday-frame::after { right: 0; transform: scaleX(-1); }
+.holiday-season .site-header { position: relative; background: var(--holiday-paper); }
+.holiday-season .site-header .container { flex-direction: column; gap: 12px; padding-top: 20px; }
+.holiday-season .site-nav { justify-content: center; flex-wrap: wrap; }
+.holiday-season .hero { background: var(--holiday-paper); }
+.holiday-season .hero__title { color: #003594; }
+.holiday-season .hero__lead { color: #575c61; }
+.holiday-season .hero__verse, .holiday-season .hero__verse strong { color: #655b46; }
+.holiday-season .container { padding-inline: 16px; min-width: 0; overflow-wrap: break-word; }
+.holiday-season main, .holiday-season header, .holiday-season footer,
+.holiday-season .container > *, .holiday-season .hero__inner { min-width: 0; max-width: 100%; }
+@media(max-width:700px) {
+  .holiday-season .site-wordmark { font-size: 27px; }
+  .holiday-season .site-nav { gap: 0 10px; }
+  .holiday-season .site-nav a { font-size: 12px; min-height: 44px; display: inline-flex; align-items: center; }
+  .holiday-season .hero__logo { width: min(210px, 100%); padding: 12px; }
+  .holiday-season .hero__title { font-size: clamp(25px, 6vw, 36px); }
+  .holiday-season .hero__lead { font-size: 15px; }
+  .holiday-season .shop, .holiday-season .cbooks, .holiday-season .verse-grid,
+  .holiday-season .gh-grid { grid-template-columns: minmax(0, 1fr); }
+  .holiday-season .cbook, .holiday-season .verse-card, .holiday-season .gh-card { min-width: 0; }
+  .holiday-season .cq-touch { flex-wrap: wrap; }
+}
+@media print {
+  .holiday-season body { padding-inline: 0; }
+  .holiday-frame { display: none; }
+}
+  </style>
+  <style data-rk-source="navigation.css">
+/* Shared navigation: a single calm header, with every destination one tap away. */
+.site-header .container { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.menu-toggle { display: none; font: 800 1rem var(--font-body); border: 1px solid #b9cce7; background: #fff; color: #003594; border-radius: 999px; min-height: 44px; padding: 8px 18px; cursor: pointer; }
+@media (max-width: 1200px) {
+ .navigation-ready .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+ .navigation-ready .site-nav { display: none; flex-basis: 100%; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px 0 8px; max-height: 65vh; overflow-y: auto; }
+ .navigation-ready .menu-toggle[aria-expanded="true"] + .site-nav { display: grid; }
+ .navigation-ready .site-nav a { display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 10px 14px; border-radius: 12px; font-size: 1rem; background: #f0f6ff; color: #003594; }
+ .navigation-ready .site-nav a[aria-current="page"] { background: #fff1a8; }
+ .navigation-ready .site-nav a::after { display: none; }
+ .navigation-ready .site-header__logo img { height: 50px; }
+ .navigation-ready .site-wordmark { font-size: 1.6rem; }
+ .navigation-ready .container { padding-block: 12px; gap: 0; }
+}
+@media (min-width: 1201px) { .site-header .site-nav { gap: .3rem 1rem; } }
+@media print { .site-header { display: none; } }
+  </style>
   <script src="navigation.js" defer></script>
-  <link rel="stylesheet" href="daily-joke.css">
-  <link rel="stylesheet" href="philippians-feature.css">
-  <link rel="stylesheet" href="christmas-stories.css">
-  <link rel="stylesheet" href="media.css">
+  <style data-rk-source="daily-joke.css">
+.daily-joke {
+  max-width: 30rem;
+  margin: clamp(1rem, 4vw, 1.75rem) auto 0;
+  padding: .85rem clamp(.65rem, 3vw, 1.25rem);
+  border: 1px solid #e9cf7e;
+  border-radius: 1rem;
+  background: #fff8df;
+  color: #243454;
+  overflow-wrap: anywhere;
+}
+
+.daily-joke h2 {
+  margin: 0 0 .35rem;
+  font-size: 1.17rem;
+  line-height: 1.25;
+  color: #003594;
+}
+
+.daily-joke__question {
+  margin: .25rem 0;
+  font-size: clamp(1rem, 3vw, 1.13rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.daily-joke__reveal summary,
+.daily-joke a {
+  display: inline-grid;
+  place-content: center;
+  min-height: 44px;
+  color: #003594;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.daily-joke__reveal summary {
+  padding: 0 .85rem;
+  border-radius: .75rem;
+  background: #fff;
+  border: 1px solid #d4be79;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.daily-joke__reveal summary::-webkit-details-marker { display: none; }
+.daily-joke__reveal:not([open]) .daily-joke__hide,
+.daily-joke__reveal[open] .daily-joke__show { display: none; }
+
+.daily-joke__answer {
+  margin: .45rem 0 .15rem;
+  font-weight: 700;
+}
+
+.daily-joke a {
+  display: inline-block;
+  padding: .65rem 0;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.daily-joke :is(summary, a):focus-visible {
+  outline: 3px solid #003594;
+  outline-offset: 2px;
+}
+
+.daily-joke [hidden] { display: none; }
+  </style>
+  <style data-rk-source="philippians-feature.css">
+.family-activity-feature { padding: clamp(.7rem, 4vw, 1.75rem) 0; background:#fff9e8; }
+.family-activity-feature__card { max-width:46rem; margin:0 auto; padding:clamp(.85rem, 4vw, 1.4rem); border:2px solid #003594; border-radius:1rem; background:white; color:#182943; text-align:center; overflow-wrap:anywhere; }
+.family-activity-feature__label { margin:0 0 .35rem; color:#003594; font-size:.8rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.family-activity-feature h2 { margin:0; color:#003594; font-size:clamp(1.4rem, 4vw, 2rem); }
+.family-activity-feature__summary { margin:.45rem 0 .65rem; }
+.family-activity-feature a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; padding:.4rem .9rem; border-radius:.6rem; background:#003594; color:white; font-weight:750; text-decoration:none; }
+.family-activity-feature a:hover { text-decoration:underline; }
+.family-activity-feature a:focus-visible { outline:3px solid #9b4800; outline-offset:3px; }
+  </style>
+  <style data-rk-source="christmas-stories.css">
+.christmas-feature,
+.christmas-reader {
+  --christmas-evergreen: #145444;
+  --christmas-paper: #fffdf4;
+  --christmas-gold: #d4ae56;
+  --christmas-cranberry: #8a2939;
+}
+
+.christmas-feature {
+  width: min(100%, 580px);
+  margin: 1.3rem auto 1.25rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  background: var(--christmas-paper);
+  color: var(--ink);
+  border: 1px solid var(--christmas-gold);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.christmas-feature__label {
+  margin: 0 0 .4rem;
+  font-size: .84rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--christmas-cranberry);
+}
+.christmas-feature h2,
+.christmas-reader h1,
+.christmas-reader h2 {
+  margin: 0;
+  font-family: var(--font-head);
+  color: var(--christmas-evergreen);
+  line-height: 1.15;
+}
+.christmas-feature h2 { font-size: clamp(1.55rem, 5vw, 2rem); }
+.christmas-feature > p:not(.christmas-feature__label) { margin: .6rem 0 .85rem; }
+.christmas-link {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  padding: .6rem 1rem;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 999px;
+  color: white;
+  background: var(--christmas-evergreen);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.christmas-link:hover { background: #0e4034; color: white; text-decoration: underline; }
+.christmas-link:focus-visible { outline: 3px solid var(--christmas-cranberry); outline-offset: 3px; }
+.christmas-reader { background: var(--christmas-paper); padding: clamp(2rem, 7vw, 5rem) 0; }
+.christmas-reader__intro { max-width: 42rem; margin: 0 auto 2rem; text-align: center; }
+.christmas-reader h1 { font-size: clamp(2.15rem, 8vw, 4rem); }
+.christmas-reader__intro p:not(.christmas-feature__label) { margin: .75rem 0 0; }
+.christmas-reader__version { font-size: .93rem; color: var(--muted); }
+.christmas-readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.christmas-reading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: white;
+  border: 1px solid var(--christmas-gold);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.christmas-reading h2 { font-size: clamp(1.35rem, 4vw, 1.55rem); }
+.christmas-reading > p:not(.christmas-feature__label) { margin: .8rem 0; }
+.christmas-reading__prompt { background: #f0f6f1; padding: .65rem .8rem; border-radius: .6rem; }
+.christmas-reading .christmas-link { margin-top: auto; }
+@media (max-width: 480px) {
+  .christmas-stories .site-header .container { flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; }
+  .christmas-stories .site-header .site-nav { justify-content: center; flex-wrap: wrap; }
+}
+  </style>
+  <style data-rk-source="media.css">
+/* Reid Kids media cards: scoped so existing seasonal features stay unchanged. */
+.rk-media {
+  --media-ink: #192e43;
+  --media-muted: #465970;
+  --media-link: #173b63;
+  color: var(--media-ink);
+}
+.rk-media-page { background: #fafcff; }
+.rk-media-heading { padding: clamp(2.1rem, 6vw, 4.5rem) 0 1.5rem; }
+.rk-media-heading h1 { margin: 0 0 .35em; }
+.rk-media-heading p { margin: .25rem 0 0; }
+.rk-media-stack { display: grid; gap: 1.3rem; padding-bottom: 3rem; }
+.rk-media-card {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 9fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid #c7d6e0;
+  border-radius: 22px;
+  text-align: left;
+  background: linear-gradient(130deg, #edf6ff, #fffdf6);
+}
+.rk-media-home { max-width: 52rem; margin: 1.25rem auto 0; }
+.rk-media-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13px;
+  background: #142a43;
+  box-shadow: 0 7px 18px #173b6326;
+}
+.rk-media-card h2, .rk-media-card h3 { margin: .2rem 0 .55rem; line-height: 1.17; }
+.rk-media-card p { margin: 0 0 .7rem; }
+.rk-media-label {
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--media-link);
+}
+.rk-media-rating { color: var(--media-muted); font-size: .93rem; }
+.rk-media-links { display: flex; flex-wrap: wrap; gap: .45rem .9rem; align-items: center; }
+.rk-media-links a { color: var(--media-link); font-weight: 800; text-underline-offset: .2em; text-decoration: underline; }
+.rk-media-links a:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  color: #fff;
+  background: #173b63;
+  border-radius: .65rem;
+  text-decoration: none;
+}
+.rk-media-links a:hover { text-decoration: underline; }
+.rk-media-links a:focus-visible { outline: 3px solid #9a5214; outline-offset: 3px; }
+.rk-media-parents { background: #fffaf0; }
+@media (max-width: 620px) {
+  .rk-media-card { grid-template-columns: 1fr; }
+  .rk-media-card picture { width: 100%; }
+}
+  </style>
   <script src="daily-joke.js" defer></script>
 </head>
 <body>
