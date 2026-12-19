@@ -1,0 +1,113 @@
+/* Reid Kids · interior pages only. Preserve each activity's controls and artwork. */
+body[data-rk-theme] {
+  --rk-royal: #003594;
+  --rk-ink: #172a42;
+  --rk-accent: #ffd166;
+  --rk-wash: #eef5ff;
+  --rk-paper: #fffdf8;
+  --rk-edge: #d8e4f2;
+  --rk-radius: 1.45rem;
+  --rk-shadow: 0 14px 36px rgba(19, 49, 94, .09);
+  --rk-heading: Fraunces, Georgia, serif;
+  --rk-body: Nunito, system-ui, sans-serif;
+}
+body[data-rk-theme="read"] { --rk-wash: #f3effc; --rk-edge: #e3d8f2; --rk-accent: #debdf7; }
+body[data-rk-theme="play"] { --rk-wash: #ebf7ef; --rk-edge: #cde6d6; --rk-accent: #bce8ad; }
+body[data-rk-theme="season"] { --rk-wash: #edf6ed; --rk-edge: #d7e5d7; --rk-accent: #efd498; }
+body[data-rk-theme="watch"] { --rk-wash: #fff2e5; --rk-edge: #f1deca; --rk-accent: #ffcea4; }
+body[data-rk-theme="coast"] { --rk-edge: #d7eae4; --rk-shadow: 0 14px 34px rgba(38, 81, 76, .10); }
+
+.rk-trail {
+  margin: 0 auto; max-width: 72rem;
+  padding: clamp(.8rem, 2vw, 1.35rem) clamp(1rem, 4vw, 2rem) .05rem;
+  color: #40516b; font: 800 .88rem/1.45 var(--rk-body);
+}
+.rk-trail ol { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .65rem; margin: 0; padding: 0; }
+.rk-trail a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; color: var(--rk-royal); }
+.rk-trail [aria-current] { color: #465773; }
+
+body[data-rk-layout="shared"] main { background: linear-gradient(180deg, var(--rk-wash), var(--rk-paper) 22rem); }
+body[data-rk-layout="shared"] .site-header { box-shadow: 0 3px 18px rgba(19, 49, 94, .08); }
+body[data-rk-layout="shared"] .site-wordmark { white-space: nowrap; }
+body[data-rk-layout="shared"] .site-nav a { border-radius: 999px; padding-inline: .44rem; }
+body[data-rk-layout="shared"] .site-nav a[aria-current="page"] { background: var(--rk-wash); color: var(--rk-royal); }
+body[data-rk-layout="shared"] .site-nav .nav-cta { padding-inline: 1rem; }
+body[data-rk-layout="shared"] main > .section { padding-top: clamp(.9rem, 3vw, 2.2rem); }
+body[data-rk-layout="shared"] main :is(.section__head, .prayer-welcome, .jokes-welcome, .rk-media-heading, .christmas-reader__intro) {
+  max-width: min(100%, 68rem);
+  margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3.5rem);
+  border: 1px solid var(--rk-edge);
+  border-radius: var(--rk-radius);
+  background:
+    radial-gradient(ellipse at 95% 0%, var(--rk-wash), transparent 52%),
+    linear-gradient(135deg, #fff, var(--rk-paper));
+  border-top: 4px solid var(--rk-accent);
+  box-shadow: var(--rk-shadow);
+  text-align: center;
+  color: var(--rk-ink);
+}
+body[data-rk-layout="shared"] main :is(.section__head, .prayer-welcome, .jokes-welcome, .rk-media-heading, .christmas-reader__intro) h1 {
+  margin: .2em 0 .32em; color: var(--rk-royal);
+  font: 650 clamp(2rem, 5.1vw, 3.65rem)/1.08 var(--rk-heading);
+  letter-spacing: -.035em; text-wrap: balance; overflow-wrap: break-word;
+}
+body[data-rk-layout="shared"] main :is(.section__head, .prayer-welcome, .jokes-welcome, .rk-media-heading, .christmas-reader__intro) :is(.section__sub, .prayer-intro, .jokes-intro, p:not([class])) {
+  max-width: 55ch; margin-inline: auto;
+}
+body[data-rk-layout="shared"] main .section__head .hl { color: var(--rk-royal); white-space: normal; }
+body[data-rk-layout="shared"] main .section__head .hl::after { background: var(--rk-accent); }
+body[data-rk-layout="shared"] main .rk-media-heading { width: min(calc(100% - 2rem), 68rem); }
+body[data-rk-layout="shared"] main .print-hero { border-bottom: 1px solid var(--rk-edge); }
+body[data-rk-layout="shared"] main .reveal { opacity: 1; transform: none; transition: none; }
+
+body[data-rk-theme] main :is(.cbook, .book, .gh-card, .verse-card, .joke-card, .prayer-paper, .rk-media-card, .christmas-reading, .tile) {
+  border-color: var(--rk-edge);
+  border-radius: var(--rk-radius);
+  box-shadow: var(--rk-shadow);
+}
+body[data-rk-theme] main :is(a.gh-card, a.shop__card, .case-grid .tile) { min-width: 0; }
+body[data-rk-theme] main :is(.gh-link, .play-cta a, .rk-media-links a, .christmas-link, .case-grid .button) {
+  max-width: 100%; min-height: 44px; overflow-wrap: anywhere;
+}
+body[data-rk-theme] main .play-cta a {
+  display: inline-flex; align-items: center; padding: .6rem 1rem;
+  border: 1px solid var(--rk-edge); border-radius: 999px; background: #fff;
+  color: var(--rk-royal); font-weight: 800;
+}
+body[data-rk-theme] main :is(.rk-media-links, .jokes-actions, .bm-themes) { row-gap: .65rem; }
+body[data-rk-theme] :is(a, button, summary, select, input):focus-visible {
+  outline: 3px solid #9f4c00; outline-offset: 3px;
+}
+body[data-rk-theme] main :is(.bm-game, .cq-game, .game-layout .arena, .layout .arena, .workspace, .practice) { box-shadow: var(--rk-shadow); }
+body[data-rk-layout="feature"]:not([data-rk-theme="coast"]) main :is(.hero, .intro, .welcome) {
+  border-radius: var(--rk-radius);
+  box-shadow: var(--rk-shadow);
+}
+body[data-rk-layout="feature"]:not([data-rk-theme="coast"]) main :is(.hero, .intro, .welcome) h1 {
+  font-family: var(--rk-heading); letter-spacing: -.035em; text-wrap: balance;
+}
+/* Standalone arcade introductions do not already have their own frame. */
+body[data-rk-layout="feature"][data-rk-theme="play"] main > .intro {
+  padding-block: clamp(1.2rem, 4vw, 2.4rem);
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--rk-edge);
+  background: linear-gradient(140deg, #fff, var(--rk-wash));
+}
+body[data-rk-layout="feature"] main :is(.panel, .practice, .lesson) {
+  border-radius: var(--rk-radius);
+}
+body[data-rk-layout="feature"][data-rk-theme="coast"] main :is(.art, .categories article) { box-shadow: var(--rk-shadow); }
+@media (max-width: 640px) {
+  .rk-trail { padding-top: .35rem; }
+  body[data-rk-layout="shared"] main :is(.section__head, .prayer-welcome, .jokes-welcome, .rk-media-heading, .christmas-reader__intro) { border-radius: 1.1rem; padding-inline: .9rem; }
+  body[data-rk-layout="shared"] .navigation-ready .site-nav a { padding: .55rem .7rem; overflow-wrap: anywhere; }
+  body[data-rk-theme] main .play-cta a { border-radius: .85rem; }
+}
+@media (hover: hover) {
+  body[data-rk-theme] main :is(.gh-card, .play-cta a):hover { border-color: #82a5d6; }
+}
+@media print {
+  .rk-trail { display: none; }
+  body[data-rk-theme] main :is(.panel, .section__head, .print-hero) { box-shadow: none; }
+}
