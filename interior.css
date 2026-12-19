@@ -111,3 +111,12 @@ body[data-rk-layout="feature"][data-rk-theme="coast"] main :is(.art, .categories
   .rk-trail { display: none; }
   body[data-rk-theme] main :is(.panel, .section__head, .print-hero) { box-shadow: none; }
 }
+
+/* The original library and game pages use white copy on a royal field.
+   Keep that field behind the content, and use dark copy inside the new cards. */
+body[data-rk-layout="shared"] main:has(> .section) { background: var(--rk-royal); }
+body[data-rk-layout="shared"] main:has(> .section) .rk-trail :is(a, [aria-current]) { color: #fff; }
+body[data-rk-layout="shared"] main:has(> .section) .rk-trail { color: #e9f1ff; }
+body[data-rk-layout="shared"] main .section__head .eyebrow { color: #725009; }
+body[data-rk-layout="shared"] main .section__head .section__sub { color: #435975; }
+body[data-rk-layout="shared"] main:has(> .section) .rk-trail a:focus-visible { outline-color: #ffd166; }
