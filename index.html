@@ -18,7 +18,573 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=storybook-art-20261025" />
+  <!-- Critical homepage CSS, embedded to avoid a blank stylesheet response. -->
+  <style id="rk-home-styles">
+/* =========================================================
+   Reid Kids — styles.css
+   Christian children's brand · coloring books, storybooks, merch
+   Brand: Royal #003594 · Sol #FFD100 · White · Ink #1A1F2B
+   Headlines: Fraunces · Body: Nunito · mobile-first · no emoji
+   ========================================================= */
+
+:root {
+  /* ----- Brand colors (exact values) ----- */
+  --royal:   #003594;
+  --sol:     #FFD100;
+  --white:   #FFFFFF;
+  --ink:     #1F2937;   /* body text gray — on white/light cards */
+  --muted:   #2C3340;   /* body text on light surfaces */
+  --panel:   #F3F4F8;   /* light panel surface */
+
+  /* ----- Support shades (same hues) ----- */
+  --royal-dark: #002a73;
+  --sol-dark:   #e6bd00;
+  --royal-soft: rgba(0, 53, 148, 0.06);
+  --royal-line: rgba(0, 53, 148, 0.14);
+  --ink-soft:   #2C3340;
+  --line:       #E6E8EE;
+  --field:      #E8EEF8;   /* blue-gray storybook field */
+  --surface:    #f6f8fc;
+
+  --radius:    16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow:    0 24px 50px -24px rgba(0, 53, 148, 0.38);
+  --shadow-sm: 0 12px 28px -18px rgba(0, 53, 148, 0.34);
+
+  --font-head: "Fraunces", "Libre Baskerville", Georgia, serif;
+  --font-body: "Nunito", "Source Sans 3", system-ui, -apple-system, sans-serif;
+
+  --max: 1080px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--royal);   /* one continuous Royal field, header → footer */
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.12;
+  color: var(--royal);
+  margin: 0 0 .5em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a { color: inherit; text-decoration: none; }
+img, svg { max-width: 100%; display: block; }
+
+.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: 24px; }
+
+/* Sol "highlighter" accent — keeps text dark & readable */
+/* Highlighted word — one reusable class. No marker bar (so no letter ever sits
+   half on / half off a background). On the Royal field the word is Sol-yellow
+   with a thin, rounded Sol underline a few px below the letters. Add
+   .hl--on-light to use Royal text on a white/light surface. */
+.hl { position: relative; color: var(--sol); white-space: nowrap; padding: 0 .02em; }
+.hl::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.16em;
+  height: 4px; border-radius: var(--radius-pill); background: var(--sol);
+}
+.hl--on-light { color: var(--royal); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--royal);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Header (white · sticky) ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .container {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.5rem; padding-block: 10px;
+}
+/* Header logo sits on pure white with padding → transparent mark is safe here */
+.site-header__logo { display: inline-flex; align-items: center; }
+.site-header__logo img {
+  height: 84px; width: auto; display: block;
+}
+/* Text wordmark — keeps the eagle reserved for the hero/footer */
+.site-wordmark {
+  font-family: var(--font-head); font-weight: 600;
+  font-size: 1.6rem; letter-spacing: -0.01em; color: var(--royal);
+  line-height: 1;
+}
+.site-wordmark:hover { color: var(--royal-dark); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.6rem; }
+.site-nav a {
+  position: relative;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  padding: .4rem .1rem;
+  transition: color .2s;
+}
+.site-nav a:hover { color: var(--royal); }
+.site-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+  height: 3px; border-radius: 3px; background: var(--sol);
+  transform: scaleX(0); transform-origin: center; transition: transform .22s;
+}
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.site-nav a[aria-current="page"] { color: var(--royal); }
+.site-nav .nav-cta {
+  background: var(--royal); color: var(--white);
+  padding: .5rem 1.1rem; border-radius: var(--radius-pill);
+}
+.site-nav .nav-cta::after { display: none; }
+.site-nav .nav-cta:hover { background: var(--royal-dark); color: var(--white); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; font-family: var(--font-body); font-weight: 800;
+  padding: .9rem 1.9rem; border-radius: var(--radius-pill); cursor: pointer;
+  border: 0; transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+  font-size: 1.02rem; text-align: center;
+}
+.btn--primary {
+  background: var(--sol); color: var(--royal);   /* AA: #003594 on #FFD100 */
+  box-shadow: 0 16px 28px -16px rgba(255, 209, 0, .95);
+}
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 20px 32px -16px rgba(255, 209, 0, 1); }
+.btn--outline {
+  background: var(--white); color: var(--royal);
+  box-shadow: inset 0 0 0 2px var(--royal);
+}
+.btn--outline:hover { background: var(--royal); color: var(--white); transform: translateY(-2px); }
+/* Royal fill — for use on the yellow band */
+.btn--royal {
+  background: var(--royal); color: var(--white);
+  box-shadow: 0 16px 28px -16px rgba(0, 53, 148, .6);
+}
+.btn--royal:hover { background: var(--royal-dark); color: var(--white); transform: translateY(-2px); }
+/* Royal outline — reads on the yellow band */
+.btn--royal-outline {
+  background: transparent; color: var(--royal);
+  box-shadow: inset 0 0 0 2px var(--royal);
+}
+.btn--royal-outline:hover { background: var(--royal); color: var(--white); transform: translateY(-2px); }
+/* White outline — reads on the royal hero */
+.btn--white-outline {
+  background: transparent; color: var(--white);
+  box-shadow: inset 0 0 0 2px var(--white);
+}
+.btn--white-outline:hover { background: var(--white); color: var(--royal); transform: translateY(-2px); }
+/* Ghost — subtle text button that reads on the royal field */
+.btn--ghost {
+  background: transparent; color: var(--white);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55);
+}
+.btn--ghost:hover { background: var(--white); color: var(--royal); transform: translateY(-2px); }
+/* Coming soon — non-interactive, still high-contrast (Royal on light panel) */
+.btn--soon, .btn--soon[disabled] {
+  background: var(--panel); color: var(--royal);
+  box-shadow: inset 0 0 0 2px var(--royal-line);
+  cursor: default; opacity: 1;
+}
+
+/* ---------- Eyebrow / section heads ---------- */
+.eyebrow {
+  display: inline-block; font-family: var(--font-body); font-weight: 800;
+  letter-spacing: .22em; font-size: .78rem; text-transform: uppercase;
+  color: var(--sol); margin-bottom: 1rem;   /* eyebrows sit on the blue field */
+}
+.eyebrow--center { margin-inline: auto; }
+
+.section { padding: clamp(4rem, 8vw, 6rem) 0; }
+
+/* The old colored bands are now transparent so every section sits on the
+   same continuous Royal background. Sections are separated by spacing only. */
+.section--tint,
+.section--royal,
+.section--sol,
+.section--field { background: transparent; color: inherit; }
+
+.section__head { text-align: center; max-width: 640px; margin: 0 auto 3rem; }
+.section__head h2 { font-size: clamp(1.9rem, 4.2vw, 2.7rem); color: var(--white); }
+.section__sub { color: var(--white); font-size: 1.1rem; margin: 0; }
+
+/* Yellow rule under an eyebrow */
+.yellow-rule { display: block; width: 56px; height: 4px; border-radius: 4px; background: var(--sol); margin: 0 auto 1.1rem; }
+
+/* ---------- Hero (centered · full royal band) ---------- */
+.hero {
+  background: var(--royal); color: var(--white); text-align: center;
+  padding: clamp(2.8rem, 6vw, 4.8rem) 0 clamp(3.2rem, 7vw, 5.2rem);
+}
+.hero__inner { max-width: 760px; margin: 0 auto; }
+.hero__logo {
+  display: block; width: fit-content; background: var(--white);
+  border: 1px solid #E6E8EE; border-radius: 28px;
+  padding: clamp(16px, 3vw, 28px); margin: 0 auto 2.2rem;
+  box-shadow: 0 26px 54px -26px rgba(0, 0, 0, .55);
+}
+.hero__logo img {
+  width: clamp(260px, 60vw, 400px); height: auto; margin: 0 auto;
+}
+.hero__title {
+  color: var(--white);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 600; line-height: 1.08; letter-spacing: -0.02em;
+  max-width: 17ch; margin: 0 auto .9rem;
+}
+.hero__accent { color: var(--sol); }
+.hero__lead {
+  font-size: 1.2rem; color: var(--white);
+  max-width: 44ch; margin: 0 auto 2rem;
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 1.6rem; }
+.hero__verse { font-style: italic; color: var(--white); font-size: .95rem; margin: 0; }
+.hero__verse strong { color: var(--white); font-style: normal; }
+
+/* ---------- Featured coloring book ---------- */
+.featured {
+  display: grid; grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: clamp(2rem, 5vw, 3.5rem); align-items: center;
+  max-width: 920px; margin: 0 auto;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); padding: clamp(1.6rem, 4vw, 2.6rem);
+}
+.featured__media { position: relative; }
+.featured__cover {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: var(--radius-lg); background: var(--surface);
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+}
+.featured__badge {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--sol); color: var(--royal);
+  font-weight: 800; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase;
+  padding: .4rem .9rem; border-radius: var(--radius-pill);
+}
+.featured__body { text-align: left; }
+.featured__title { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: .2rem; }
+.featured__subtitle { color: var(--ink-soft); font-weight: 700; font-size: 1.02rem; margin: 0 0 1rem; }
+.featured__desc { color: var(--ink-soft); font-size: 1.08rem; margin: 0 0 1.2rem; }
+.featured__avail { color: var(--royal); font-weight: 800; font-size: .9rem; letter-spacing: .02em; margin: 0 0 1.3rem; }
+.featured__avail::before {
+  content: ""; display: inline-block; width: .5rem; height: .5rem;
+  border-radius: 50%; background: var(--sol); margin-right: .5rem; vertical-align: middle;
+}
+.featured__actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+
+/* ---------- Storybooks grid ---------- */
+.books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+.book {
+  display: flex; flex-direction: column; text-align: left;
+  background: var(--white); border-radius: var(--radius); padding: 1.4rem;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--line); transition: transform .25s, box-shadow .25s;
+}
+.book:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.book__cover {
+  aspect-ratio: 3 / 4; border-radius: 12px; margin-bottom: 1.2rem;
+  box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+}
+.book__cover--1 { background: linear-gradient(155deg, var(--royal), var(--royal-dark)); }
+.book__cover--2 { background: linear-gradient(155deg, var(--sol), var(--sol-dark)); }
+.book__cover--3 { background: linear-gradient(155deg, var(--royal), #2b63c7); }
+/* Decorative cover glyph — high-contrast per cover tint */
+.book__cover > span { position: relative; z-index: 1; color: var(--white); font-size: 2.4rem; line-height: 1; }
+.book__cover--2 > span { color: var(--royal); }
+.book__cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 70% 18%, rgba(255,255,255,.28), transparent 42%);
+}
+.book__cover--art::after { display: none; }
+.book__cover--art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.book h3 { font-size: 1.22rem; margin-bottom: .35rem; }
+.book p { color: var(--ink-soft); font-size: .98rem; margin: 0 0 1.2rem; }
+.tag {
+  display: inline-block; font-weight: 800; font-size: .76rem; color: var(--royal);
+  background: var(--royal-soft); padding: .32rem .8rem; border-radius: var(--radius-pill);
+}
+.book .tag { align-self: flex-start; margin-top: auto; }   /* pin age pill to a shared baseline */
+.books-note { text-align: center; color: var(--white); font-weight: 700; margin: 2.6rem auto 0; }
+
+/* ---------- Coloring books grid (coloring.html) ---------- */
+.cbooks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.8rem; }
+.cbook {
+  display: flex; flex-direction: column;
+  background: var(--white); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--line); transition: transform .25s, box-shadow .25s;
+}
+.cbook:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.cbook__cover {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.cbook__body { display: flex; flex-direction: column; flex: 1; padding: 1.3rem 1.3rem 1.5rem; }
+.cbook__title { font-size: 1.22rem; margin: 0 0 .2rem; }
+.cbook__subtitle { color: var(--ink-soft); font-weight: 700; font-size: .92rem; margin: 0 0 .7rem; }
+.cbook__age { align-self: flex-start; margin-bottom: .8rem; }
+.cbook__desc { color: var(--ink-soft); font-size: .98rem; margin: 0 0 1.3rem; }
+.cbook__actions { margin-top: auto; }
+.cbook__buy { width: 100%; }
+.cbook__stores { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: flex-start; margin-top: .9rem; }
+.cbook__stores a { font-weight: 800; font-size: .88rem; color: var(--royal); text-decoration: underline; }
+.cbook__stores a:hover { color: var(--royal-dark); }
+.cbooks-empty { text-align: center; color: var(--white); font-weight: 700; margin: 2.5rem auto 0; }
+
+/* ---------- Shop / merchandise strip ---------- */
+.shop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
+.shop__card {
+  display: flex; flex-direction: column; text-align: left;
+  background: var(--white); border-radius: var(--radius);
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+}
+.shop__card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.shop__art { aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
+.shop__art--1 { background: linear-gradient(150deg, var(--royal), var(--royal-dark)); }
+.shop__art--2 { background: linear-gradient(150deg, var(--sol), var(--sol-dark)); }
+.shop__art--3 { background: linear-gradient(150deg, #2b63c7, var(--royal)); }
+.shop__art--4 { background: linear-gradient(150deg, var(--sol), var(--royal)); }
+.shop__art--adventure { background: #c06a3c center/cover no-repeat url("images/adventure.jpg"); }
+.shop__art::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 78% 20%, rgba(255,255,255,.26), transparent 46%);
+}
+.shop__body { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.5rem 1.6rem; }
+.shop__body h3 { font-size: 1.2rem; margin-bottom: .35rem; }
+.shop__body p { color: var(--ink-soft); margin: 0 0 1.2rem; font-size: .98rem; }
+.shop__link { font-weight: 800; color: var(--royal); margin-top: auto; align-self: flex-start; }
+.shop__link:hover { color: var(--royal-dark); }
+
+/* ---------- About column ---------- */
+.about {
+  max-width: 680px; margin: 0 auto; text-align: left;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); padding: clamp(1.8rem, 4vw, 2.6rem);
+}
+.about p { font-size: 1.12rem; color: var(--ink-soft); margin: 0 0 1.1rem; }
+.about p:last-child { margin-bottom: 0; }
+.about__verse { font-family: var(--font-head); font-style: italic; color: var(--royal); font-size: 1.2rem; }
+
+/* ---------- Email capture (royal) ---------- */
+.signup { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin: 2rem auto 0; max-width: 480px; }
+.signup input {
+  flex: 1 1 240px; padding: .9rem 1.2rem; border-radius: var(--radius-pill); border: 0;
+  font-size: 1rem; font-family: var(--font-body); min-width: 0; color: var(--ink);
+}
+.signup__note { min-height: 1.4rem; margin: .9rem 0 0; font-weight: 700; color: var(--sol); }
+
+/* ---------- Contact ---------- */
+.contact { display: flex; justify-content: center; }
+.contact__card {
+  background: var(--white); border-radius: var(--radius); padding: 2.2rem; text-align: center;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--line); max-width: 460px; width: 100%;
+}
+.contact__card h3 { margin-top: 0; }
+.contact__card p { color: var(--ink-soft); margin: 0; }
+.contact__card a.contact__email { font-weight: 800; color: var(--royal); font-size: 1.15rem; text-decoration: underline; }
+
+/* ---------- Footer (royal · solid logo on white pill) ---------- */
+.footer { background: var(--royal); color: var(--white); text-align: center; padding: 3.4rem 0 2.6rem; border-top: 4px solid var(--sol); }
+.footer__inner { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+.footer__logo {
+  display: inline-flex; background: var(--white);
+  padding: 14px 22px; border-radius: var(--radius-lg);
+  box-shadow: 0 16px 34px -18px rgba(0,0,0,.5);
+}
+.footer__logo img { height: 72px; width: auto; }
+.footer__wordmark {
+  font-family: var(--font-head); font-weight: 600;
+  font-size: 1.7rem; color: var(--white); line-height: 1;
+}
+.footer__wordmark:hover { color: var(--sol); }
+.footer__nav { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; justify-content: center; }
+.footer__nav a { font-weight: 700; color: var(--white); transition: color .2s; }
+.footer__nav a:hover { color: var(--sol); }
+.footer__verse { font-style: italic; color: var(--white); margin: 0; }
+.footer__copy { color: var(--white); font-size: .9rem; margin: 0; }
+
+/* ---------- Worship / Hymns ---------- */
+.book--link { display: block; color: inherit; }
+.hymn-empty { text-align: center; color: var(--white); font-weight: 700; margin: 2.5rem auto 0; }
+.hymn {
+  max-width: 760px; margin: 0 auto;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); padding: clamp(1.6rem, 4vw, 2.6rem);
+}
+.hymn__intro p { color: var(--ink-soft); font-size: 1.08rem; margin: 0 0 1.1rem; }
+.hymn__intro p:last-child { margin-bottom: 0; }
+.hymn__lyrics {
+  background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line);
+  padding: clamp(1.6rem, 4vw, 2.4rem); margin-top: 2.4rem; text-align: center;
+}
+.hymn__section-label { font-size: 1.4rem; color: var(--royal); margin-bottom: 1.4rem; }
+.lyric-block { margin: 0 auto 1.6rem; max-width: 30rem; }
+.lyric-block:last-child { margin-bottom: 0; }
+.lyric-block__heading {
+  font-size: .82rem; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--ink-soft); margin-bottom: .45rem;
+}
+.lyric-block__lines { margin: 0; color: var(--ink); line-height: 1.9; }
+.lyric-block--chorus {
+  background: var(--royal-soft); border-left: 4px solid var(--sol);
+  border-radius: 12px; padding: 1rem 1.3rem; text-align: left;
+}
+.lyric-block--chorus .lyric-block__heading { color: var(--royal); }
+.lyric-block--chorus .lyric-block__lines { font-style: italic; }
+.hymn__meta { text-align: center; margin-bottom: 2.2rem; }
+.hymn__credits { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); text-align: center; }
+.hymn__deflist {
+  display: inline-grid; grid-template-columns: auto auto; gap: .3rem 1rem;
+  margin: 0; text-align: left; font-size: .86rem; color: var(--ink-soft);
+}
+.hymn__deflist dt { font-weight: 800; color: var(--royal); }
+.hymn__deflist dd { margin: 0; }
+.hymn__section { margin-top: 2.4rem; }
+.hymn__section .hymn__section-label { text-align: center; }
+.hymn__section p { color: var(--ink-soft); font-size: 1.08rem; margin: 0 0 1.1rem; }
+.hymn__section p:last-child { margin-bottom: 0; }
+.hymn__subheading {
+  text-align: center; font-family: var(--font-head); font-weight: 500;
+  color: var(--royal); margin: -.8rem 0 .5rem;
+}
+.hymn__byline { text-align: center; font-size: .86rem; font-style: italic; color: var(--ink-soft); margin: 0 0 1.4rem; }
+.hymn__list { list-style: none; margin: 0 0 1.3rem; padding: 0; }
+.hymn__list li {
+  position: relative; padding: .55rem 0 .55rem 1.4rem;
+  color: var(--ink-soft); border-bottom: 1px solid var(--line);
+}
+.hymn__list li:last-child { border-bottom: 0; }
+.hymn__list li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--sol); }
+.hymn__list strong { color: var(--royal); }
+.hymn__callout {
+  background: var(--royal-soft); border-left: 4px solid var(--sol);
+  border-radius: 12px; padding: 1.4rem 1.6rem;
+}
+.hymn__callout .hymn__section-label { text-align: left; color: var(--royal); }
+.hymn__quote { margin: 2.8rem 0 0; padding: 1.6rem 0 0; border-top: 1px solid var(--line); text-align: center; }
+.hymn__quote-text { font-family: var(--font-head); font-style: italic; font-size: 1.25rem; color: var(--royal); margin: 0 0 .4rem; }
+.hymn__quote-cite { display: block; font-style: normal; font-weight: 800; font-size: .9rem; color: var(--ink-soft); }
+.hymn__back { text-align: center; margin-top: 2.6rem; }
+
+/* ---------- Bible verses (verses.html) ---------- */
+/* Verse of the Week — highlighted white card with a Sol top accent */
+.verse-week {
+  max-width: 760px; margin: 0 auto 3.5rem;
+  background: var(--white); color: var(--ink);
+  border: 1px solid var(--line); border-top: 5px solid var(--sol);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  padding: clamp(1.8rem, 5vw, 3rem); text-align: center;
+}
+.verse-week__eyebrow {
+  display: inline-block; font-weight: 800; letter-spacing: .22em;
+  font-size: .78rem; text-transform: uppercase; color: var(--royal); margin-bottom: 1rem;
+}
+.verse-week__title {
+  color: var(--royal); font-size: clamp(1.6rem, 3.6vw, 2.2rem); margin: 0 0 1rem;
+}
+.verse-week__text {
+  font-family: var(--font-head); font-style: italic; font-weight: 400;
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.5;
+  color: var(--ink); margin: 0 auto 1rem; max-width: 36ch;
+}
+.verse-week__ref { font-weight: 800; color: var(--royal); margin: 0 0 1.4rem; }
+.verse-week__remember {
+  background: var(--royal-soft); border-left: 4px solid var(--sol);
+  border-radius: 12px; padding: .9rem 1.2rem; margin: 0 auto; max-width: 48ch;
+  text-align: left; color: var(--ink-soft); font-size: 1rem;
+}
+.verse-week__remember strong { color: var(--royal); }
+
+/* Theme groups */
+.verse-theme { margin-top: 3.2rem; }
+.verse-theme:first-of-type { margin-top: 0; }
+.verse-theme__head { text-align: center; margin-bottom: 1.8rem; }
+.verse-theme__head .eyebrow { margin-bottom: .4rem; }
+.verse-theme__head h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0; color: var(--white); }
+
+/* Verse card grid */
+.verse-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.6rem; }
+.verse-card {
+  display: flex; flex-direction: column; text-align: left;
+  background: var(--white); border-radius: var(--radius); padding: 1.5rem 1.5rem 1.6rem;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--line); border-top: 4px solid var(--sol);
+  transition: transform .25s, box-shadow .25s;
+}
+.verse-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.verse-card__title { font-family: var(--font-head); font-weight: 600; color: var(--royal); font-size: 1.18rem; line-height: 1.2; margin: 0 0 .7rem; }
+.verse-card__text {
+  font-family: var(--font-head); font-style: italic; color: var(--ink);
+  font-size: 1.08rem; line-height: 1.5; margin: 0 0 .7rem;
+}
+.verse-card__ref { font-weight: 800; color: var(--royal); font-size: .9rem; margin: 0 0 1rem; }
+.verse-card__remember {
+  margin: auto 0 0; background: var(--royal-soft); border-radius: 12px;
+  padding: .8rem 1rem; color: var(--ink-soft); font-size: .95rem; line-height: 1.5;
+}
+.verse-card__remember strong { color: var(--royal); }
+
+/* CSB copyright / licence notice */
+.verse-copyright {
+  max-width: 760px; margin: 3.5rem auto 0; padding-top: 1.6rem;
+  border-top: 1px solid rgba(255,255,255,.35);
+  color: var(--white); font-size: .82rem; line-height: 1.6; text-align: center;
+}
+
+/* ---------- "Play Bible Match" link (on the Royal field) ---------- */
+.play-cta { text-align: center; margin: 2.6rem auto 0; }
+.play-cta a {
+  font-weight: 800; color: var(--white);
+  text-decoration: underline; text-decoration-color: var(--sol);
+  text-decoration-thickness: 3px; text-underline-offset: 4px;
+}
+.play-cta a:hover { color: var(--sol); }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .featured { grid-template-columns: 1fr; max-width: 420px; text-align: center; }
+  .featured__body { text-align: center; }
+  .featured__actions { justify-content: center; }
+  .books { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+  .shop { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }   /* 2×2 on tablet/phone */
+}
+
+@media (max-width: 640px) {
+  .site-header .container { flex-direction: column; gap: .6rem; padding-block: 12px; }
+  .site-header__logo img { height: 56px; }
+  .site-nav { justify-content: center; gap: .3rem 1.1rem; }
+  .site-nav a { font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Direct access to the digital coloring studio, including narrow screens. */
+.site-nav .nav-studio { background: #fff1a8; color: #003594; border-radius: 999px; padding: .55rem .85rem; font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; }
+.site-nav .nav-studio::after { display: none; }
+.site-nav .nav-studio:hover { background: #ffd100; color: #003594; }
+  </style>
   <link rel="stylesheet" href="thanksgiving.css?v=20261127-christmas-1">
   <link rel="stylesheet" href="navigation.css">
   <script src="navigation.js" defer></script>
@@ -299,6 +865,79 @@
   </footer>
 
   <script src="script.js"></script>
-  <script src="thanksgiving.js?v=20261127-christmas-1" defer></script>
+  <!-- Preserve the seasonal frame even if its external script fails to load. -->
+  <script id="rk-home-season">
+/* Legacy entry point retained so existing pages need no HTML changes.
+   Annual dates are inclusive and always use America/New_York, not device time. */
+(function () {
+  'use strict';
+  const TIME_ZONE = 'America/New_York';
+  // First matching range wins. Add future seasons here with their CSS/artwork.
+  const CALENDAR = Object.freeze([
+    { id: 'new-year', start: '01-01', end: '01-07' },
+    { id: 'st-patricks', start: '03-10', end: '03-17' },
+    { id: 'thanksgiving', start: '11-01', end: '11-30' },
+    { id: 'christmas', start: '12-01', end: '12-31' }
+  ].map(Object.freeze));
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  function seasonForDate(date = new Date()) {
+    const parts = formatter.formatToParts(date);
+    const day = parts.find(p => p.type === 'month').value + '-' +
+      parts.find(p => p.type === 'day').value;
+    // The 2026 Christmas launch was requested just after Thanksgiving.
+    // Keep the normal December 1 handoff in subsequent years.
+    if (parts.find(p => p.type === 'year').value === '2026' && day >= '11-27' && day <= '11-30') {
+      return 'christmas';
+    }
+    return CALENDAR.find(({ start, end }) => start <= end
+      ? day >= start && day <= end : day >= start || day <= end)?.id || 'default';
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { TIME_ZONE, CALENDAR, seasonForDate };
+    return;
+  }
+  // Preview only on loopback: never a public override, cookie or saved preference.
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const requested = local && new URLSearchParams(location.search).get('season-preview');
+  const preview = requested === 'default' || CALENDAR.some(s => s.id === requested)
+    ? requested : null;
+  const root = document.documentElement;
+  let current;
+  let timer;
+  function update() {
+    const season = preview || seasonForDate();
+    if (season === current) return;
+    root.classList.remove('thanksgiving-season', 'holiday-season',
+      ...CALENDAR.map(s => 'season-' + s.id));
+    document.querySelectorAll('.thanksgiving-frame, .holiday-frame').forEach(el => el.remove());
+    if (season !== 'default') {
+      const frame = document.createElement('div');
+      frame.setAttribute('aria-hidden', 'true');
+      if (season === 'thanksgiving') {
+        // Preserve the approved November DOM and styling exactly.
+        root.classList.add('thanksgiving-season');
+        frame.className = 'thanksgiving-frame';
+      } else {
+        root.classList.add('holiday-season', 'season-' + season);
+        frame.className = 'holiday-frame';
+      }
+      document.body.appendChild(frame);
+    }
+    current = season;
+  }
+  function refresh() {
+    clearTimeout(timer);
+    update();
+    // Eastern midnight is a minute boundary. Align checks to it even on open tabs.
+    // Visibility/pageshow also catch up after a device sleeps or restores a page.
+    timer = setTimeout(refresh, 60000 - (Date.now() % 60000));
+  }
+  refresh();
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pageshow', refresh);
+})();
+  </script>
 </body>
 </html>
